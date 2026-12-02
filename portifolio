@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talita de Oliveira Silva | Portfólio</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600&family=Reenie+Beanie&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+  /* ===== CONTROLES DAS FOTOS (mude só os números) ===== */
+  :root{
+    --peabody-pos:50% 28%;  /* enquadramento: primeiro número = esquerda/direita, segundo = cima/baixo */
+    --peabody-bw:1;         /* 1 = preto e branco, 0 = colorido */
+    --talita-pos:50% 30%;
+    --talita-bw:0;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#000;color:#fff;font-family:'Inter',sans-serif;line-height:1.5}
+  section{padding:6vw 5vw}
+  .small{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+
+  /* 1. CAPA */
+  .hero{min-height:100vh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .hero .tl{position:absolute;top:5vw;left:5vw}
+  .hero .br{position:absolute;bottom:5vw;right:5vw}
+  .hero h1{font-family:'Yellowtail',cursive;font-weight:400;font-size:24vw;
+    transform:rotate(-9deg);-webkit-text-stroke:4px #fff;letter-spacing:-.02em}
+
+  /* 2. CRACHÁ */
+  .badge-wrap{display:flex;justify-content:center}
+  .badge{width:min(440px,100%);border:1px solid #2a2a2a;padding:28px;position:relative;margin-top:50px}
+  .clip{position:absolute;top:-38px;left:50%;transform:translateX(-50%);width:90px;height:50px;
+    background:linear-gradient(#eee,#888);border-radius:6px 6px 0 0}
+  .badge .top{display:flex;justify-content:space-between;margin-bottom:20px}
+  .badge img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:var(--talita-pos);
+    filter:grayscale(var(--talita-bw));background:#1a1a1a;display:block}
+  .pen{font-family:'Reenie Beanie',cursive;font-size:3.2rem;margin:22px 0 10px;line-height:1}
+  .badge p.desc{text-transform:uppercase;font-size:.85rem;margin-bottom:22px}
+  .badge .links{display:flex;justify-content:space-between;margin-bottom:18px}
+  .badge a{color:#fff;text-decoration:none;border-bottom:1px solid #fff;text-transform:none;word-break:break-all}
+
+  /* 3. PÔSTER PEABODY */
+  .poster{padding:0;background:#000}
+  .poster .photo{position:relative;height:75vh;overflow:hidden;background:#1a1a1a}
+  .poster .photo img{width:100%;height:100%;object-fit:cover;object-position:var(--peabody-pos);
+    filter:grayscale(var(--peabody-bw)) contrast(1.4)}
+  .poster .photo::after{content:"";position:absolute;inset:0;mix-blend-mode:multiply;opacity:.55;
+    background-image:radial-gradient(#000 45%,transparent 46%);background-size:4px 4px;pointer-events:none}
+  .credit{position:absolute;left:2vw;bottom:1vw;z-index:2;color:#bbb;background:#000;padding:2px 8px}
+  .title{position:relative;background:#000;padding:0 2vw;line-height:.85}
+  .title h2{font-family:'Anton',sans-serif;font-weight:400;font-size:24vw;text-transform:uppercase;
+    filter:url(#rough);display:inline-block}
+  .title .first{position:absolute;right:3vw;top:30%;font-family:'Anton',sans-serif;
+    background:#000;font-size:3.4vw;padding:0 .6vw;text-transform:uppercase;letter-spacing:.03em}
+  .poster .info{display:grid;grid-template-columns:1fr 1fr;gap:5vw;padding:3vw 5vw 8vw}
+  .poster .info p{font-size:.8rem;color:#ccc;max-width:46ch}
+  .years{list-style:none;font-size:.8rem;text-transform:uppercase}
+  .years li{display:grid;grid-template-columns:70px 1fr;padding:3px 0;border-bottom:1px dashed #333}
+  .years b{font-family:'Anton',sans-serif;font-weight:400;letter-spacing:.05em}
+
+  /* 4. CASOS */
+  h3.sec{font-family:'Anton',sans-serif;font-weight:400;font-size:8vw;text-transform:uppercase;margin-bottom:2vw;line-height:1}
+  .note{color:#aaa;font-size:.85rem;margin-bottom:30px}
+  .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:24px}
+  .case{border:1px solid #2a2a2a;padding:26px}
+  .case h4{font-family:'Anton',sans-serif;font-weight:400;font-size:1.5rem;text-transform:uppercase;margin:8px 0 6px;line-height:1.1}
+  .case .sit{color:#bbb;font-size:.9rem}
+  .case label{display:block;margin-top:16px;font-size:.9rem}
+  .case input[type=range]{width:100%;accent-color:#fff}
+  .out{margin-top:18px;font-size:.95rem;min-height:3em}
+  .big{font-family:'Anton',sans-serif;font-size:2.6rem;margin-top:16px;line-height:1}
+  .learn{margin-top:16px;padding-top:12px;border-top:1px dashed #333;color:#999;font-size:.8rem}
+  .choices{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+  .choices button{background:transparent;color:#fff;border:1px solid #fff;padding:10px;font:inherit;
+    font-size:.85rem;text-align:left;cursor:pointer}
+  .choices button:hover,.choices button.on{background:#fff;color:#000}
+  .bar{display:flex;height:16px;background:#1a1a1a;margin-top:16px;overflow:hidden}
+  .bar i{display:block;height:100%}
+  .legend{display:flex;gap:14px;font-size:.7rem;color:#aaa;margin-top:6px;text-transform:uppercase}
+  .bad{color:#ff7b7b}.ok{color:#9be59b}.mid{color:#ffd37a}
+  footer{padding:5vw;text-align:center;color:#777}
+
+  @media(max-width:700px){.poster .info{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0"><filter id="rough">
+  <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="6"/>
+</filter></svg>
+
+<!-- 1. CAPA -->
+<section class="hero">
+  <div class="tl small">Gestão<br>Financeira<br>Simulações</div>
+  <h1>portfólio</h1>
+  <div class="br small">Portfólio<br>Casos interativos<br>2025©</div>
+</section>
+
+<!-- 2. CRACHÁ -->
+<section>
+  <div class="badge-wrap">
+    <div class="badge">
+      <div class="clip"></div>
+      <div class="top small"><span>talita o. silva<br>gestão financeira</span><span>contato</span></div>
+      <img src="talita.jpg" alt="Foto de Talita" onerror="this.removeAttribute('src')">
+      <div class="pen">Talita de Oliveira Silva.</div>
+      <p class="desc">Tenho 17 anos e sou apaixonada por gestão financeira.
+        Neste portfólio mostro simulações fictícias que criei para estudar como
+        decisões sobre dinheiro funcionam na prática, sempre com ética e
+        responsabilidade.</p>
+      <div class="links small"><a href="mailto:talitadeoliveirasilv4@gmail.com">talitadeoliveirasilv4@gmail.com</a></div>
+      <div class="small" style="color:#888">©2025</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. MINHA REFERÊNCIA: GEORGE PEABODY -->
+<section class="poster">
+  <div class="photo">
+    <img src="peabody.jpg" alt="George Peabody" onerror="this.removeAttribute('src')">
+    <!-- Quando souber o crédito correto da foto, apague as setas desta linha e escreva o crédito:
+    <div class="credit small">Foto: ESCREVA O CRÉDITO AQUI</div>
+    -->
+  </div>
+  <div class="title">
+    <h2>Peabody</h2>
+    <span class="first">George</span>
+  </div>
+  <div class="info">
+    <p><b>George Peabody's impact.</b><br><br>
+      George Peabody (1795–1869) foi um comerciante e banqueiro americano que
+      construiu sua carreira em Londres. Sua credibilidade nos negócios era tão
+      forte que ele é lembrado como um dos pais da filantropia moderna: destinou
+      grande parte da fortuna a moradia, educação e ciência. Para mim, ele mostra
+      que uma carreira em finanças pode crescer com confiança e deixar algo
+      útil para a sociedade.</p>
+    <ul class="years">
+      <li><b>1795</b><span>Nasce em Massachusetts, EUA</span></li>
+      <li><b>1837</b><span>Instala-se em Londres como comerciante e banqueiro</span></li>
+      <li><b>1851</b><span>Ajuda a custear a participação dos EUA na Grande Exposição de Londres</span></li>
+      <li><b>1857</b><span>Funda o Peabody Institute, em Baltimore</span></li>
+      <li><b>1862</b><span>Cria o fundo de moradias populares de Londres</span></li>
+      <li><b>1866</b><span>Doa recursos para museus em Harvard e Yale</span></li>
+      <li><b>1867</b><span>Cria o Peabody Education Fund</span></li>
+      <li><b>1869</b><span>Falece em Londres</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4. CASOS INTERATIVOS -->
+<section>
+  <h3 class="sec">Casos interativos</h3>
+  <p class="note">Todos os casos são fictícios, criados para estudo e simulação. Os personagens não representam pessoas reais.</p>
+
+  <div class="cases">
+
+    <!-- CASO 01 -->
+    <div class="case">
+      <div class="small">Caso 01 · Juros compostos</div>
+      <h4>Pessoa A começa a investir</h4>
+      <p class="sit">Quanto o tempo faz diferença no resultado?</p>
+      <label>Aporte mensal: <b id="vA"></b> reais
+        <input type="range" id="aporte" min="50" max="1000" step="50" value="100"></label>
+      <label>Tempo: <b id="vT"></b> anos
+        <input type="range" id="anos" min="1" max="30" value="10"></label>
+      <div class="big" id="res"></div>
+      <p class="out" style="min-height:0">Taxa fictícia de 0,8% ao mês. Total investido: <span id="inv"></span></p>
+      <p class="learn">O que aprendi: começar cedo pesa mais do que investir muito. O tempo trabalha a favor de quem investe.</p>
+    </div>
+
+    <!-- CASO 02 -->
+    <div class="case">
+      <div class="small">Caso 02 · Orçamento</div>
+      <h4>Pessoa A recebe R$ 3.000</h4>
+      <p class="sit">Como dividir o salário do mês?</p>
+      <label>Essenciais (moradia, comida, transporte): <b id="oeV"></b>
+        <input type="range" id="oe" min="0" max="3000" step="50" value="1500"></label>
+      <label>Desejos (lazer, compras): <b id="odV"></b>
+        <input type="range" id="od" min="0" max="3000" step="50" value="900"></label>
+      <div class="bar"><i id="b1" style="background:#fff"></i><i id="b2" style="background:#888"></i><i id="b3" style="background:#444"></i></div>
+      <div class="legend"><span>■ Essenciais</span><span>■ Desejos</span><span>■ Reserva/investimento</span></div>
+      <p class="out" id="oRes"></p>
+      <p class="learn">O que aprendi: a regra 50/30/20 é um ponto de partida: 50% essenciais, 30% desejos, 20% futuro.</p>
+    </div>
+
+    <!-- CASO 03 -->
+    <div class="case">
+      <div class="small">Caso 03 · Decisão de pequena empresa</div>
+      <h4>A padaria da Empresária</h4>
+      <p class="sit">A Empresária tem R$ 10.000 de verba. Onde investir?</p>
+      <div class="choices">
+        <button data-r="<b>Comprar um forno novo (R$ 10.000).</b><br>A produção aumenta cerca de 40%, mas o caixa zera. Se uma máquina quebrar ou as vendas caírem, não há reserva para segurar a empresa.">Comprar um forno novo</button>
+        <button data-r="<b>Gastar tudo em marketing.</b><br>Chegam mais clientes, mas a padaria não consegue produzir o suficiente. Há filas, falta de produto e clientes insatisfeitos. O dinheiro foi gasto sem estrutura para atender a demanda.">Gastar tudo em marketing</button>
+        <button data-r="<b>Guardar tudo como reserva.</b><br>A empresa fica segura, mas não cresce. Os concorrentes avançam e a verba perde oportunidades.">Guardar tudo como reserva</button>
+        <button data-r="<b>Dividir: R$ 5.000 forno, R$ 2.000 marketing, R$ 3.000 reserva.</b><br>Cresce com cuidado: a produção aumenta, a divulgação traz clientes e ainda sobra um colchão para imprevistos. Não é a opção mais rápida, mas é a mais equilibrada.">Dividir entre as três opções</button>
+      </div>
+      <p class="out"></p>
+      <p class="learn">O que aprendi: crescer exige equilibrar investimento, demanda e segurança.</p>
+    </div>
+
+    <!-- CASO 04 -->
+    <div class="case">
+      <div class="small">Caso 04 · Reserva de emergência</div>
+      <h4>Pessoa B perde a renda</h4>
+      <p class="sit">Por quanto tempo a reserva sustenta as despesas?</p>
+      <label>Gasto mensal: <b id="rgV"></b>
+        <input type="range" id="rg" min="500" max="5000" step="100" value="2000"></label>
+      <label>Reserva guardada: <b id="rrV"></b>
+        <input type="range" id="rr" min="0" max="30000" step="500" value="6000"></label>
+      <div class="big" id="rMes"></div>
+      <p class="out" id="rTxt"></p>
+      <p class="learn">O que aprendi: a meta comum é cobrir de 3 a 6 meses de despesas antes de investir em algo de risco.</p>
+    </div>
+
+    <!-- CASO 05 -->
+    <div class="case">
+      <div class="small">Caso 05 · À vista ou parcelado</div>
+      <h4>Pessoa A quer um celular de R$ 2.400</h4>
+      <p class="sit">Quanto o parcelamento custa de verdade?</p>
+      <label>Número de parcelas: <b id="pnV"></b>
+        <input type="range" id="pn" min="1" max="24" value="10"></label>
+      <label>Juros da loja: <b id="pjV"></b> ao mês
+        <input type="range" id="pj" min="0" max="10" step="0.5" value="3"></label>
+      <div class="big" id="pTot"></div>
+      <p class="out" id="pTxt"></p>
+      <p class="learn">O que aprendi: parcela pequena não significa preço barato. Compare sempre o total pago.</p>
+    </div>
+
+    <!-- CASO 06 -->
+    <div class="case">
+      <div class="small">Caso 06 · Ponto de equilíbrio</div>
+      <h4>Empresa C vende um produto</h4>
+      <p class="sit">Quantas unidades ela precisa vender para não ter prejuízo?</p>
+      <label>Custo fixo mensal (aluguel, salários): <b id="cfV"></b>
+        <input type="range" id="cf" min="1000" max="20000" step="500" value="5000"></label>
+      <label>Preço de venda: <b id="ppV"></b>
+        <input type="range" id="pp" min="5" max="100" value="25"></label>
+      <label>Custo variável por unidade: <b id="pcV"></b>
+        <input type="range" id="pc" min="1" max="90" value="10"></label>
+      <label>Unidades vendidas no mês: <b id="puV"></b>
+        <input type="range" id="pu" min="0" max="1000" step="10" value="200"></label>
+      <p class="out" id="eqTxt"></p>
+      <p class="learn">O que aprendi: antes de vender, é preciso saber quanto é necessário vender só para pagar as contas.</p>
+    </div>
+
+    <!-- CASO 07 -->
+    <div class="case">
+      <div class="small">Caso 07 · Dilema ético</div>
+      <h4>Pessoa B e o interesse do cliente</h4>
+      <p class="sit">Pessoa B trabalha em uma corretora fictícia. A Pessoa A pede um investimento seguro para guardar a reserva de emergência. O Produto X paga comissão alta e é arriscado. O Produto Y paga pouca comissão e é adequado ao perfil.</p>
+      <div class="choices">
+        <button data-r="<b>Recomendar o Produto X.</b><br>A Pessoa B ganha uma comissão maior hoje. Mas se o produto cair de valor, a Pessoa A perde a reserva e a confiança, e a reputação da Pessoa B fica manchada para sempre.">Recomendar o Produto X (comissão alta)</button>
+        <button data-r="<b>Recomendar o Produto Y.</b><br>A comissão é menor, mas o produto combina com a necessidade da Pessoa A. Ela confia, volta a procurar a Pessoa B e indica outros clientes. O ganho vem em prazo mais longo.">Recomendar o Produto Y (adequado)</button>
+        <button data-r="<b>Explicar os dois com transparência e deixar a Pessoa A decidir.</b><br>A Pessoa B mostra riscos, custos e a comissão de cada um. A decisão é informada e a relação é de confiança. Esta é a atitude mais profissional.">Explicar os dois com transparência</button>
+      </div>
+      <p class="out"></p>
+      <p class="learn">O que aprendi: lucro rápido que prejudica o cliente custa caro depois. Reputação é patrimônio, como mostra a trajetória de George Peabody.</p>
+    </div>
+
+  </div>
+</section>
+
+<footer class="small">Talita de Oliveira Silva · ©2025</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const R=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const D=(n,d=1)=>n.toFixed(d).replace('.',',');
+
+function calc(){
+  // Caso 01: juros compostos
+  {
+    const i=0.008,anos=+$('anos').value,n=anos*12,p=+$('aporte').value;
+    $('vA').textContent=p;$('vT').textContent=anos;
+    $('res').textContent=R(p*((Math.pow(1+i,n)-1)/i));
+    $('inv').textContent=R(p*n);
+  }
+  // Caso 02: orçamento
+  {
+    const s=3000,e=+$('oe').value,d=+$('od').value,r=s-e-d;
+    $('oeV').textContent=R(e);$('odV').textContent=R(d);
+    const w=x=>Math.max(0,x)/s*100+'%';
+    $('b1').style.width=w(e);$('b2').style.width=w(d);$('b3').style.width=w(r);
+    let m;
+    if(r<0) m='<span class="bad">A Pessoa A gasta '+R(-r)+' a mais do que ganha. Isso vira dívida.</span>';
+    else{
+      const pc=Math.round(r/s*100);
+      m='Sobram '+R(r)+' ('+pc+'%) para reserva e investimento. '+
+        (pc>=20?'<span class="ok">Atinge a meta de 20%.</span>':'<span class="mid">Abaixo dos 20% sugeridos pela regra 50/30/20.</span>');
+    }
+    $('oRes').innerHTML=m;
+  }
+  // Caso 04: reserva de emergência
+  {
+    const g=+$('rg').value,r=+$('rr').value,m=r/g;
+    $('rgV').textContent=R(g);$('rrV').textContent=R(r);
+    $('rMes').textContent=D(m)+' meses';
+    let t;
+    if(m<3) t='<span class="bad">Reserva frágil: um imprevisto pode virar dívida.</span>';
+    else if(m<=6) t='<span class="ok">Reserva adequada, dentro da meta de 3 a 6 meses.</span>';
+    else t='<span class="ok">Reserva sólida. Dá para pensar em investir o excedente.</span>';
+    $('rTxt').innerHTML='A Pessoa B sobreviveria '+D(m)+' meses sem renda. '+t;
+  }
+  // Caso 05: à vista x parcelado
+  {
+    const P=2400,n=+$('pn').value,j=+$('pj').value/100;
+    $('pnV').textContent=n+'x';$('pjV').textContent=D(j*100)+'%';
+    let parcela,total;
+    if(n===1){parcela=P;total=P;}
+    else if(j===0){parcela=P/n;total=P;}
+    else{parcela=P*j/(1-Math.pow(1+j,-n));total=parcela*n;}
+    const extra=total-P;
+    $('pTot').textContent=R(total);
+    $('pTxt').innerHTML=n+'x de '+R(parcela)+'. Juros pagos: <b>'+R(extra)+'</b> ('+Math.round(extra/P*100)+'% a mais que o preço à vista).';
+  }
+  // Caso 06: ponto de equilíbrio
+  {
+    const cf=+$('cf').value,pr=+$('pp').value,cv=+$('pc').value,u=+$('pu').value;
+    $('cfV').textContent=R(cf);$('ppV').textContent=R(pr);$('pcV').textContent=R(cv);$('puV').textContent=u;
+    const mg=pr-cv;
+    if(mg<=0){
+      $('eqTxt').innerHTML='<span class="bad">O preço é menor ou igual ao custo variável. A Empresa C nunca empata, e cada venda aumenta o prejuízo.</span>';
+    }else{
+      const pe=Math.ceil(cf/mg),l=u*mg-cf;
+      $('eqTxt').innerHTML='Ponto de equilíbrio: <b>'+pe+' unidades</b>.<br>Com '+u+' vendidas, a Empresa C tem '+
+        (l>=0?'<span class="ok">lucro de '+R(l)+'</span>':'<span class="bad">prejuízo de '+R(-l)+'</span>')+'.';
+    }
+  }
+}
+document.querySelectorAll('.case input[type=range]').forEach(i=>i.addEventListener('input',calc));
+calc();
+
+// Casos com escolhas (3 e 7)
+document.querySelectorAll('.choices').forEach(box=>{
+  const out=box.nextElementSibling;
+  box.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    box.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    out.innerHTML=b.dataset.r;
+  }));
+});
+</script>
+</body>
+</html>
